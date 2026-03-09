@@ -79,7 +79,7 @@ Accede a **http://localhost:8069** para crear tu primera base de datos:
 
 ---
 
-## 📦 Añadir módulos personalizados
+## Añadir módulos personalizados
 
 1. Descarga o clona el módulo en la carpeta `addons/`:
    ```bash
