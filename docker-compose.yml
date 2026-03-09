@@ -1,0 +1,64 @@
+services:
+  # =========================================
+  # ODOO 18 - ERP Web
+  # =========================================
+  web:
+    image: odoo:18.0
+    container_name: odoo
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8069:8069" # Interfaz web
+      - "8072:8072" # Longpolling (chat en vivo, notificaciones)
+    environment:
+      - HOST=${ODOO_DB_HOST:-db}
+      - USER=${ODOO_DB_USER:-odoo}
+      - PASSWORD=${ODOO_DB_PASSWORD:-myodoo}
+    volumes:
+      - odoo-web-data:/var/lib/odoo
+      - ./config:/etc/odoo
+      - ./addons:/mnt/extra-addons
+    networks:
+      - odoo-network
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # =========================================
+  # POSTGRESQL 17 - Base de datos
+  # =========================================
+  db:
+    image: postgres:17.0
+    container_name: odoo-db
+    environment:
+      - POSTGRES_DB=${POSTGRES_DB:-postgres}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-myodoo}
+      - POSTGRES_USER=${POSTGRES_USER:-odoo}
+      - PGDATA=/var/lib/postgresql/data/pgdata
+    volumes:
+      - odoo-db-data:/var/lib/postgresql/data/pgdata
+    networks:
+      - odoo-network
+    restart: unless-stopped
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-odoo}" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  odoo-network:
+    driver: bridge
+
+volumes:
+  odoo-db-data:
+  odoo-web-data:
