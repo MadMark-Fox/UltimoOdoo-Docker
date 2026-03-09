@@ -1,10 +1,10 @@
-# 🏢 Odoo + PostgreSQL Stack
+# Odoo + PostgreSQL Stack
 
 Despliegue profesional del ERP **Odoo 18** con base de datos **PostgreSQL 17**, gestionado a través de Docker y optimizado para Portainer.
 
 ---
 
-## 📋 Descripción
+## Descripción
 
 Este proyecto proporciona una infraestructura robusta y persistente para ejecutar Odoo:
 
@@ -16,7 +16,7 @@ Este proyecto proporciona una infraestructura robusta y persistente para ejecuta
 
 ---
 
-## 🏗️ Arquitectura
+## Arquitectura
 
 ```mermaid
 graph LR
@@ -37,7 +37,7 @@ graph LR
 
 ---
 
-## ⚙️ Requisitos previos
+## Requisitos previos
 
 - **Docker** y **Docker Compose** instalados
 - **2 GB de RAM** mínimo
@@ -45,7 +45,7 @@ graph LR
 
 ---
 
-## 🚀 Instalación y uso
+## Instalación y uso
 
 ### 1. Clonar el repositorio
 ```bash
@@ -96,7 +96,7 @@ Accede a **http://localhost:8069** para crear tu primera base de datos:
 
 ---
 
-## 💾 Backup y restauración
+## Backup y restauración
 
 ### Crear backup
 ```bash
@@ -118,7 +118,7 @@ docker cp ./filestore_backup odoo:/var/lib/odoo/filestore
 
 ---
 
-## 🔧 Comandos útiles
+## Comandos útiles
 
 ```bash
 # Ver logs en tiempo real
@@ -139,7 +139,7 @@ docker compose down -v
 
 ---
 
-## 📂 Estructura del proyecto
+## Estructura del proyecto
 
 ```
 odoo-docker/
@@ -155,7 +155,7 @@ odoo-docker/
 
 ---
 
-## 🛠️ Tecnologías utilizadas
+## Tecnologías utilizadas
 
 ![Odoo](https://img.shields.io/badge/-Odoo_18-714B83?style=flat-square&logo=odoo&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/-PostgreSQL_17-4169E1?style=flat-square&logo=postgresql&logoColor=white)
@@ -163,7 +163,7 @@ odoo-docker/
 
 ---
 
-## 📝 Notas
+## Notas
 
 - **Longpolling** (puerto 8072) es necesario para el chat en vivo y las notificaciones en tiempo real.
 - El archivo `config/odoo.conf` incluye optimizaciones de rendimiento (workers, límites de memoria).
@@ -172,6 +172,6 @@ odoo-docker/
 
 ---
 
-## 👤 Autor
+## Autor
 
 **Marcos Bolívar Muñoz** — [@MadMark-Fox](https://github.com/MadMark-Fox)
